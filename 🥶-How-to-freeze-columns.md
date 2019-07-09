@@ -1,14 +1,5 @@
-## Summary: 
-+ You can now have fixed columns on both left and right hand sides! It's as easy as either specifying the `fixedColumns` property in the configuration object, or by implementing the `fixedColumns` delegate method.
+### How to use the fixed columns feature available from the latest version of `SwiftDataTables`.
 
-## Technical:
-+ Due to objective-c delegate requirements the type you return in the `fixedColumns` delegate method is a class instead of Swift's struct type. 
-+ Tests have been added to ensure the new `DataTableFixedColumnType` initialises as expected.
-+ The `leftColumn` and `rightColumn` arguments in the initialiser are one-index based. That is they start at 1. This is to create a natural declaration of the fixed columns. For example, `DataTableFixedColumnType.init(leftColumns: 2, rightColumns: 2)` would fix the first 2 columns (from the left) and the last 2 columns (from the right).
-+ As usual the delegate method will take priority. So the fixedColumns object will first be fetched from the delegate method and if it's not implemented it will fallback on the configuration object. So if you want the fixedColumn configuration value to be read then you need to make sure to omit the fixedColumns delegate method. 
-
-## In practise
-### How to use the new Fixed columns feature! 
 Here's how you define which columns you want frozen, by using the all new `DataTableFixedColumnType` class, and using any of the initialisers like so
 ```Swift
 // Example 1 - freeze from the left
